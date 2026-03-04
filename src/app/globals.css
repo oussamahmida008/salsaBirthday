@@ -1,26 +1,133 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --blush: #FDE2E4;
+  --blush-deep: #FAD2E1;
+  --lavender: #E2E2FF;
+  --cream: #FFFDF9;
+  --gold: #C5A059;
+  --gold-vibrant: #D4AF37;
+  --romantic-text: #4A2B35;
+  --glass: rgba(255, 255, 255, 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--romantic-text);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
 }
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-serif {
+  font-family: var(--font-serif), serif;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), serif;
+  direction: rtl;
+}
+
+/* Enhanced Romance & Clarity */
+.text-glow-romantic {
+  text-shadow: 0 0 15px rgba(253, 226, 228, 0.8), 0 0 30px rgba(253, 226, 228, 0.4);
+}
+
+.text-shadow-elegant {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Scroll progress bar - thinner and more elegant */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blush), var(--gold), var(--lavender));
+  z-index: 9999;
+  opacity: 0.8;
+}
+
+/* Dreamy Animations */
+@keyframes floatDreamy {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(45deg) scale(1.2); opacity: 0; }
+}
+
+@keyframes shimmerEffect {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes slowPan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-dreamy {
+  animation: floatDreamy ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerEffect 4s infinite;
+}
+
+.gold-accent {
+  background: linear-gradient(135deg, #C5A059 0%, #E6D2A5 50%, #C5A059 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.polaroid-frame {
+  background: white;
+  padding: 10px 10px 35px 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.05);
+}
+
+/* Gallery Hover Refinement */
+.gallery-item-v2 {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item-v2:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(74, 43, 53, 0.1);
+}
+
+/* Custom Scrollbar - Minimalists */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blush-deep);
+  border-radius: 10px;
+}
+
+
