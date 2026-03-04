@@ -29,9 +29,20 @@ export default function MusicPlayer() {
         ></iframe>
       </div>
       
-      <p className="font-serif text-[10px] uppercase tracking-[0.4em] text-pink-900/40">
+      <p className="font-serif text-[10px] uppercase tracking-[0.4em] text-pink-900/40 mb-2">
         Tap play to start the magic
       </p>
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.5, duration: 1 }}
+        className="text-center mt-2 px-4"
+      >
+        <h2 className="font-amiri text-4xl md:text-5xl text-[#C5A059] drop-shadow-sm leading-relaxed" dir="rtl">
+          و لك في القلب مستقر و مقام
+        </h2>
+      </motion.div>
     </motion.div>
   );
 }
